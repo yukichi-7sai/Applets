@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "applet",
+  "id": "at365.watch",
+  "version": "1.0.0",
+  "minimumHostVersion": "0.403.0",
+  "release": {
+    "tag": "watch-v1.0.0",
+    "publishedAt": "2026-12-06T19:50:15Z"
+  },
+  "payload": {
+    "file": "update.zip",
+    "sha256": "133bff713463151dd0b352cf9f058de7edb03f1189281f3b5a6e9236ba70c06f",
+    "size": 183074,
+    "format": "zip",
+    "url": "https://github.com/yukichi-7sai/Applets/releases/download/watch-v1.0.0/update.zip"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "kind": "applet",
+  "id": "at365.palette",
+  "version": "1.0.0",
+  "minimumHostVersion": "0.403.0",
+  "release": {
+    "tag": "palette-v1.0.0",
+    "publishedAt": "2026-12-06T19:50:12Z"
+  },
+  "payload": {
+    "file": "update.zip",
+    "sha256": "51f2899f12f865e81c03cd8b8e7cb2d45a829d8f8d9ee305c848722a15d4fc17",
+    "size": 10470,
+    "format": "zip",
+    "url": "https://github.com/yukichi-7sai/Applets/releases/download/palette-v1.0.0/update.zip"
+  }
+}

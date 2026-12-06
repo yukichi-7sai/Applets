@@ -1,1 +1,58 @@
-{"schemaVersion":1,"applets":[]}
+{
+  "schemaVersion": 1,
+  "applets": [
+    {
+      "path": "frame",
+      "id": "at365.frame",
+      "displayName": "Frame",
+      "tagline": "お気に入りの景色を、デスクトップに。",
+      "description": "モニターごとの複数フォルダーから壁紙を再生。タイル・フォルダー監視・AppDock内の履歴に対応します。",
+      "version": "1.0.0",
+      "tag": "frame-v1.0.0",
+      "publishedAt": "2026-12-06T19:50:17Z",
+      "platforms": [
+        "win32"
+      ],
+      "minimumHostVersion": "0.403.0"
+    },
+    {
+      "path": "palette",
+      "id": "at365.palette",
+      "displayName": "Palette",
+      "tagline": "いつもの言葉を、すぐに入力",
+      "description": "定型文とWindowsのクリップボード履歴から、元の入力先へ貼り付けます。",
+      "version": "1.0.0",
+      "tag": "palette-v1.0.0",
+      "publishedAt": "2026-12-06T19:50:12Z",
+      "platforms": [
+        "win32"
+      ],
+      "minimumHostVersion": "0.403.0"
+    },
+    {
+      "path": "speak",
+      "id": "at365.speak",
+      "displayName": "Speak",
+      "tagline": "AIの言葉に、声を。",
+      "description": "[setting:tts]を使って、AIの言葉を読み上げるMCPツールです。文章の自動分割やユーザー辞書で、読み上げを好みに合わせられます。",
+      "version": "1.0.0",
+      "tag": "speak-v1.0.0",
+      "publishedAt": "2026-12-06T19:50:10Z",
+      "minimumHostVersion": "0.412.0"
+    },
+    {
+      "path": "watch",
+      "id": "at365.watch",
+      "displayName": "Watch",
+      "tagline": "いつもの画面に、見やすい時計を。",
+      "description": "半透明の時計と日付をデスクトップに表示します。表示・文字サイズ・文字色・モニター・位置をそれぞれ設定できます。",
+      "version": "1.0.0",
+      "tag": "watch-v1.0.0",
+      "publishedAt": "2026-12-06T19:50:15Z",
+      "platforms": [
+        "win32"
+      ],
+      "minimumHostVersion": "0.403.0"
+    }
+  ]
+}

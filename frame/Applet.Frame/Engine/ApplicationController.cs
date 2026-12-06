@@ -1,0 +1,290 @@
+using System;
+using System.Diagnostics;
+using System.Linq;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+
+namespace at365.Frame
+{
+    public sealed class ApplicationController : IDisposable
+    {
+        public static ApplicationController Instance => _lazy.Value;
+        private static readonly Lazy<ApplicationController> _lazy = new(() => new ApplicationController());
+
+        private System.Windows.Forms.Timer? _maintenanceTimer;
+        private FolderWatcher? _folderWatcher;
+        private Config? _watcherConfig;
+        private Config? _activeWatcherConfig;
+        private Task? _watcherTask;
+        private System.Windows.Forms.Timer? _uiTimer;
+        private Rectangle[]? _lastMonitorBounds;
+
+        private int _foldersChanged;
+        private bool _paused = false;
+        private readonly PauseState _pauseState = new();
+        private bool _disposed;
+        private bool _shutdown;
+        private DispatcherForm? _dispatcher;
+        private readonly IDesktopHost? _desktopHost;
+        public bool IsPaused => _pauseState.IsPaused;
+        public event Action? StateChanged;
+
+        internal ApplicationController(IDesktopHost? desktopHost = null) => _desktopHost = desktopHost;
+
+        public void Initialize(Config config, DispatcherForm dispatcherForm, bool manuallyPaused = false)
+        {
+            _dispatcher = dispatcherForm;
+            _ = dispatcherForm.Handle;
+            WallpaperController.Instance.Attach(dispatcherForm, _desktopHost);
+            WallpaperController.Instance.StateChanged += OnPresentationChanged;
+            _pauseState.Manual = manuallyPaused;
+            _pauseState.Remote = SystemInformation.TerminalServerSession;
+            _paused = _pauseState.IsPaused;
+            ApplyConfig(config);
+            InitializeApplication();
+
+            SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            SystemEvents.SessionSwitch += OnSessionSwitch;
+            dispatcherForm.OnRdpConnect = () => SetRemotePause(true);
+            dispatcherForm.OnRdpDisconnect = () => SetRemotePause(true);
+
+            if (_uiTimer == null)
+            {
+                _uiTimer = new System.Windows.Forms.Timer();
+                _uiTimer.Tick += (_, _) =>
+                {
+                    if (_pauseState.IsPaused) return;
+                    RefreshWatchers();
+                    if (Interlocked.Exchange(ref _foldersChanged, 0) != 0)
+                    {
+                        WallpaperController.Instance.ResumePresentation();
+                    }
+                    else
+                    {
+                        WallpaperController.Instance.UpdateWallpaper();
+                    }
+                };
+            }
+
+            _uiTimer.Interval = config.IntervalSeconds * 1000;
+            if (!_paused) _uiTimer.Start();
+            else WallpaperController.Instance.PausePresentation();
+            _maintenanceTimer = new System.Windows.Forms.Timer { Interval = 5000 };
+            _maintenanceTimer.Tick += (_, _) =>
+            {
+                if (_disposed) return;
+                WallpaperController.Instance.CheckDesktop();
+            };
+            _maintenanceTimer.Start();
+        }
+
+        private void ApplyConfig(Config config)
+        {
+            var screens = StableScreensProvider.Screens;
+            config.Validate(screens.Select(s => s.Bounds));
+            WallpaperRenderer.Instance.SetConfig(config);
+            WallpaperController.Instance.Initialize(config);
+            HistoryManager.Instance.SetConfig(config);
+            HistoryManager.Instance.EnsureInitialized(screens);
+            Volatile.Write(ref _watcherConfig, config);
+            RefreshWatchers(configChanged: true);
+            if (_uiTimer != null) _uiTimer.Interval = checked(config.IntervalSeconds * 1000);
+            if (_uiTimer != null && _dispatcher != null && !_pauseState.IsPaused)
+                WallpaperController.Instance.ResumePresentation();
+        }
+        public void Configure(Config config)
+        {
+            ApplyConfig(config);
+        }
+        public void Next()
+        {
+            if (_disposed || _pauseState.IsPaused) return;
+            RefreshWatchers();
+            if (Interlocked.Exchange(ref _foldersChanged, 0) != 0) WallpaperController.Instance.ResumePresentation();
+            else WallpaperController.Instance.Next();
+        }
+
+        private void RefreshWatchers(bool configChanged = false)
+        {
+            var previous = _watcherTask;
+            // Playback can reuse a running check. A settings edit must still install the latest watch scope.
+            if (_disposed || (!configChanged && previous is { IsCompleted: false })) return;
+            var config = _watcherConfig;
+            _watcherTask = Task.Run(async () =>
+            {
+                try
+                {
+                    if (previous is { IsCompleted: false }) await previous.ConfigureAwait(false);
+                    if (!ReferenceEquals(config, Volatile.Read(ref _watcherConfig))) return;
+                    if (!ReferenceEquals(config, _activeWatcherConfig))
+                    {
+                        _folderWatcher?.Dispose();
+                        _folderWatcher = new FolderWatcher(config?.Monitors ?? [],
+                            () => Interlocked.Exchange(ref _foldersChanged, 1));
+                        _activeWatcherConfig = config;
+                    }
+                    else _folderWatcher?.Refresh();
+                }
+                catch (Exception ex) { AppLog.Error(AppletText.Text("native.refreshWatcher"), ex); }
+            });
+        }
+
+        private void InitializeApplication(bool forceInitialize = false)
+        {
+            bool monitorChanged = HasMonitorConfigChanged();
+            if (!monitorChanged && !forceInitialize)
+                return;
+
+            StableScreensProvider.Refresh();
+            WallpaperController.Instance.Invalidate();
+            HistoryManager.Instance.EnsureInitialized(StableScreensProvider.Screens);
+            if (!_pauseState.IsPaused)
+                WallpaperController.Instance.ResumePresentation();
+        }
+
+        public void TogglePause(bool? forceState = null)
+        {
+            if (_disposed) return;
+            _pauseState.Manual = forceState ?? !_pauseState.Manual;
+            ApplyPauseState();
+        }
+
+        private void SetRemotePause(bool paused)
+        {
+            _pauseState.Remote = paused;
+            ApplyPauseState();
+        }
+
+        private void ApplyPauseState()
+        {
+            bool target = _pauseState.IsPaused;
+            if (target == _paused) return;
+            _paused = target;
+            if (!target)
+            {
+                RefreshWatchers();
+                InitializeApplication(true);
+                _uiTimer?.Start();
+            }
+            else
+            {
+                _uiTimer?.Stop();
+                WallpaperController.Instance.PausePresentation();
+            }
+
+            StateChanged?.Invoke();
+        }
+
+        private void OnSessionSwitch(object sender, SessionSwitchEventArgs e)
+        {
+            OnUiThread(() =>
+            {
+                switch (e.Reason)
+                {
+                    case SessionSwitchReason.SessionLock:
+                        _pauseState.SessionLocked = true;
+                        break;
+                    case SessionSwitchReason.SessionUnlock:
+                        _pauseState.SessionLocked = false;
+                        break;
+                    case SessionSwitchReason.RemoteConnect:
+                    case SessionSwitchReason.RemoteDisconnect:
+                        _pauseState.Remote = true;
+                        break;
+                    case SessionSwitchReason.ConsoleConnect:
+                        _pauseState.Remote = false;
+                        break;
+                }
+                ApplyPauseState();
+            });
+        }
+
+        private void OnDisplaySettingsChanged(object? sender, EventArgs e)
+            => OnUiThread(() => InitializeApplication());
+
+        private void OnUiThread(Action action)
+        {
+            var form = _dispatcher;
+            if (_disposed || form == null || form.IsDisposed || !form.IsHandleCreated) return;
+            if (form.InvokeRequired)
+            {
+                try
+                {
+                    form.BeginInvoke(() =>
+                    {
+                        if (!_disposed && !form.IsDisposed) action();
+                    });
+                }
+                catch (InvalidOperationException) when (_disposed || form.IsDisposed || !form.IsHandleCreated) { }
+            }
+            else action();
+        }
+
+        private bool HasMonitorConfigChanged()
+        {
+            var screens = Screen.AllScreens
+                .OrderBy(s => s.Bounds.Left)
+                .ThenBy(s => s.Bounds.Top)
+                .ToArray();
+
+            if (_lastMonitorBounds == null ||
+                _lastMonitorBounds.Length != screens.Length)
+            {
+                _lastMonitorBounds = screens.Select(s => s.Bounds).ToArray();
+                return true;
+            }
+
+            var bounds = screens.Select(s => s.Bounds).ToArray();
+
+            for (int i = 0; i < bounds.Length; i++)
+            {
+                if (!_lastMonitorBounds[i].Equals(bounds[i]))
+                {
+                    _lastMonitorBounds = bounds;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void OnPresentationChanged() => StateChanged?.Invoke();
+        public string DisplayState => IsPaused ? AppletText.Text("native.paused") : WallpaperController.Instance.DisplayState;
+
+        public static void ApplicationShutdown()
+        {
+            Instance.PrepareShutdown();
+            Application.Exit();
+        }
+
+        internal void PrepareShutdown()
+        {
+            if (_shutdown) return;
+            _shutdown = true;
+            Dispose();
+        }
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+
+            SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+            SystemEvents.SessionSwitch -= OnSessionSwitch;
+            if (_dispatcher != null)
+            {
+                _dispatcher.OnRdpConnect = null;
+                _dispatcher.OnRdpDisconnect = null;
+                _dispatcher.OnDesktopChanged = null;
+            }
+            try { _maintenanceTimer?.Dispose(); } catch (Exception ex) { AppLog.Error(AppletText.Text("native.stopWatcher"), ex); }
+            try { _uiTimer?.Dispose(); } catch (Exception ex) { AppLog.Error(AppletText.Text("native.stopTimer"), ex); }
+            WallpaperController.Instance.StateChanged -= OnPresentationChanged;
+            WallpaperController.Instance.Dispose();
+            // A slow network probe must not block shutdown. Dispose after it returns.
+            if (_watcherTask != null)
+                _ = _watcherTask.ContinueWith(_ => _folderWatcher?.Dispose(), TaskScheduler.Default);
+            else _folderWatcher?.Dispose();
+        }
+    }
+}

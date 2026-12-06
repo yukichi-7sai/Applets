@@ -1,0 +1,8 @@
+{
+  "directory": "Applet.Speak.at365",
+  "copy": [
+    "index.cjs",
+    "src",
+    "resources"
+  ]
+}

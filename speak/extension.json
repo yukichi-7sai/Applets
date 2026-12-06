@@ -1,0 +1,739 @@
+{
+  "apiVersion": 1,
+  "id": "at365.speak",
+  "name": "Applet.Speak.at365",
+  "displayName": "%applet.displayName%",
+  "icon": "speech-bubble",
+  "tagline": "%applet.tagline%",
+  "description": "%applet.description%",
+  "localization": {
+    "defaultLanguage": "ja"
+  },
+  "version": "1.0.0",
+  "minimumHostVersion": "0.412.0",
+  "requiredCorePlugins": [
+    "generation-ai",
+    "mcp-integration"
+  ],
+  "runtime": "node",
+  "entry": "index.cjs",
+  "capabilities": [
+    "settings",
+    "providers",
+    "file-dialog",
+    "appdock-api",
+    "mcp-tool-modules",
+    "storage"
+  ],
+  "settings": [
+    {
+      "key": "connectionNameMatch",
+      "title": "%settings.connectionNameMatch.title%",
+      "type": "select",
+      "default": "prefix",
+      "options": [
+        {
+          "label": "%settings.connectionNameMatch.options.exact%",
+          "value": "exact"
+        },
+        {
+          "label": "%settings.connectionNameMatch.options.prefix%",
+          "value": "prefix"
+        }
+      ],
+      "description": "%settings.connectionNameMatch.description%"
+    },
+    {
+      "key": "recordSpeechSource",
+      "title": "%settings.recordSpeechSource.title%",
+      "type": "boolean",
+      "default": false,
+      "automation": false,
+      "description": "%settings.recordSpeechSource.description%"
+    },
+    {
+      "key": "saveAudio",
+      "title": "%settings.saveAudio.title%",
+      "type": "boolean",
+      "default": false,
+      "localOnly": true,
+      "description": "%settings.saveAudio.description%"
+    },
+    {
+      "key": "audioDirectory",
+      "title": "%settings.audioDirectory.title%",
+      "type": "string",
+      "format": "directory",
+      "directoryBase": "space",
+      "default": "",
+      "localOnly": true,
+      "visibleWhen": {
+        "key": "saveAudio",
+        "equals": true
+      },
+      "description": "%settings.audioDirectory.description%"
+    },
+    {
+      "key": "audioByServer",
+      "title": "%settings.audioByServer.title%",
+      "type": "boolean",
+      "default": true,
+      "localOnly": true,
+      "visibleWhen": {
+        "key": "saveAudio",
+        "equals": true
+      },
+      "description": "%settings.audioByServer.description%"
+    },
+    {
+      "key": "combineAudio",
+      "title": "%settings.combineAudio.title%",
+      "type": "boolean",
+      "default": false,
+      "localOnly": true,
+      "visibleWhen": {
+        "key": "saveAudio",
+        "equals": true
+      },
+      "description": "%settings.combineAudio.description%"
+    },
+    {
+      "key": "additionTiming",
+      "title": "%settings.additionTiming.title%",
+      "type": "select",
+      "default": "before-split",
+      "options": [
+        {
+          "label": "%settings.additionTiming.options.before-split%",
+          "value": "before-split"
+        },
+        {
+          "label": "%settings.additionTiming.options.after-split%",
+          "value": "after-split"
+        }
+      ],
+      "description": "%settings.additionTiming.description%"
+    },
+    {
+      "key": "prefixText",
+      "title": "%settings.prefixText.title%",
+      "type": "string",
+      "default": "",
+      "description": "%settings.prefixText.description%"
+    },
+    {
+      "key": "prefixNewline",
+      "title": "%settings.prefixNewline.title%",
+      "type": "boolean",
+      "default": true,
+      "description": "%settings.prefixNewline.description%"
+    },
+    {
+      "key": "suffixText",
+      "title": "%settings.suffixText.title%",
+      "type": "string",
+      "default": "",
+      "description": "%settings.suffixText.description%"
+    },
+    {
+      "key": "suffixNewline",
+      "title": "%settings.suffixNewline.title%",
+      "type": "boolean",
+      "default": true,
+      "description": "%settings.prefixNewline.description%"
+    },
+    {
+      "key": "splitEnabled",
+      "title": "%settings.splitEnabled.title%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "splitMode",
+      "title": "%settings.splitMode.title%",
+      "type": "select",
+      "default": "sentences",
+      "options": [
+        {
+          "label": "%settings.splitMode.options.characters%",
+          "value": "characters"
+        },
+        {
+          "label": "%settings.splitMode.options.sentences%",
+          "value": "sentences"
+        }
+      ],
+      "description": "%settings.splitMode.description%"
+    },
+    {
+      "key": "targetCharacters",
+      "title": "%settings.targetCharacters.title%",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "step": 1,
+      "default": 300,
+      "description": "%settings.targetCharacters.description%"
+    },
+    {
+      "key": "splitCharacters",
+      "title": "%settings.splitCharacters.title%",
+      "type": "string",
+      "default": ".!?。！？．｡",
+      "visibleWhen": {
+        "key": "splitMode",
+        "equals": "characters"
+      },
+      "description": "%settings.splitCharacters.description%"
+    },
+    {
+      "key": "splitOnNewline",
+      "visibleWhen": {
+        "key": "splitMode",
+        "equals": "characters"
+      },
+      "title": "%settings.splitOnNewline.title%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "splitOnSpace",
+      "visibleWhen": {
+        "key": "splitMode",
+        "equals": "characters"
+      },
+      "title": "%settings.splitOnSpace.title%",
+      "type": "boolean",
+      "default": false,
+      "description": "%settings.splitOnSpace.description%"
+    },
+    {
+      "key": "startMode",
+      "title": "%settings.startMode.title%",
+      "type": "select",
+      "default": "first",
+      "options": [
+        {
+          "label": "%settings.startMode.options.first%",
+          "value": "first"
+        },
+        {
+          "label": "%settings.startMode.options.count%",
+          "value": "count"
+        },
+        {
+          "label": "%settings.startMode.options.all%",
+          "value": "all"
+        },
+        {
+          "label": "%settings.startMode.options.delay%",
+          "value": "delay"
+        }
+      ]
+    },
+    {
+      "key": "startCount",
+      "title": "%settings.startCount.title%",
+      "type": "number",
+      "minimum": 1,
+      "integer": true,
+      "step": 1,
+      "default": 2,
+      "description": "%settings.startCount.description%"
+    },
+    {
+      "key": "startSeconds",
+      "title": "%settings.startSeconds.title%",
+      "type": "number",
+      "minimum": 0,
+      "default": 0,
+      "description": "%settings.startSeconds.description%"
+    },
+    {
+      "key": "dictionaryEnabled",
+      "title": "%settings.dictionaryEnabled.title%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "dictionaryIgnoreCase",
+      "title": "%settings.dictionaryIgnoreCase.title%",
+      "type": "boolean",
+      "default": true,
+      "description": "%settings.dictionaryIgnoreCase.description%"
+    }
+  ],
+  "speechArchive": {
+    "enabled": "saveAudio",
+    "directory": "audioDirectory",
+    "byServer": "audioByServer",
+    "combine": "combineAudio"
+  },
+  "settingSections": [
+    {
+      "id": "publication",
+      "title": "%settingSections.publication.title%",
+      "settings": [
+        "connectionNameMatch"
+      ],
+      "mcpModules": [
+        "at365.speak.read-aloud"
+      ]
+    },
+    {
+      "id": "audit-log",
+      "title": "%settingSections.audit-log.title%",
+      "settings": [
+        "recordSpeechSource"
+      ]
+    },
+    {
+      "id": "text-additions",
+      "title": "%settingSections.text-additions.title%",
+      "description": "%settingSections.text-additions.description%",
+      "settings": [
+        "additionTiming",
+        "prefixText",
+        "prefixNewline",
+        "suffixText",
+        "suffixNewline"
+      ]
+    },
+    {
+      "id": "splitting",
+      "title": "%settingSections.splitting.title%",
+      "settings": [
+        "splitEnabled",
+        "splitMode",
+        "targetCharacters",
+        "splitCharacters",
+        "splitOnNewline",
+        "splitOnSpace"
+      ]
+    },
+    {
+      "id": "playback",
+      "title": "%settingSections.playback.title%",
+      "settings": [
+        "startMode",
+        "startCount",
+        "startSeconds"
+      ]
+    },
+    {
+      "id": "audio-files",
+      "title": "%settingSections.audio-files.title%",
+      "settings": [
+        "saveAudio",
+        "audioDirectory",
+        "audioByServer",
+        "combineAudio"
+      ]
+    },
+    {
+      "id": "dictionary",
+      "title": "%settingSections.dictionary.title%",
+      "settings": [
+        "dictionaryEnabled",
+        "dictionaryIgnoreCase"
+      ]
+    }
+  ],
+  "settingsTabs": [
+    {
+      "id": "settings",
+      "icon": "settings",
+      "title": "%settingsTabs.settings.title%",
+      "sections": [
+        "publication",
+        "audit-log",
+        "text-additions",
+        "splitting",
+        "playback",
+        "audio-files",
+        "dictionary"
+      ],
+      "provider": "helpers/settings",
+      "toolbarSection": "publication"
+    },
+    {
+      "id": "user-dictionary",
+      "icon": "book-user",
+      "title": "%settingsTabs.user-dictionary.title%",
+      "sections": [],
+      "provider": "helpers/user-dictionary",
+      "toolbarList": "user-words"
+    },
+    {
+      "id": "source-dictionaries",
+      "icon": "books",
+      "title": "%settingsTabs.source-dictionaries.title%",
+      "sections": [],
+      "provider": "helpers/source-dictionaries",
+      "toolbarList": "source-dictionaries"
+    }
+  ],
+  "settingsProviders": [
+    {
+      "id": "helpers",
+      "key": "helpers",
+      "title": "%settingsProviders.helpers.title%",
+      "scope": "device",
+      "tabs": [
+        {
+          "id": "settings",
+          "title": "%settingsTabs.settings.title%"
+        },
+        {
+          "id": "user-dictionary",
+          "title": "%settingsTabs.user-dictionary.title%"
+        },
+        {
+          "id": "source-dictionaries",
+          "title": "%settingsTabs.source-dictionaries.title%"
+        }
+      ],
+      "actions": [
+        {
+          "id": "csv.open",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "csv.paste",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "csv.preview",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "csv.apply",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "csv.export",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "text.open",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "text.preview",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "audition.open",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "audition.speak",
+          "localOnly": true,
+          "permission": "execute",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "dictionary.reload",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "user.add",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "user.edit",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "user.save",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "user.delete",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.import",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.replace",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.edit",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.save",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.toggle",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.delete",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "source.order",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object"
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        }
+      ]
+    }
+  ],
+  "mcpToolModules": [
+    {
+      "id": "at365.speak.read-aloud",
+      "title": "%mcp.readAloud.title%",
+      "description": "%mcp.readAloud.description%",
+      "apiProfile": "speech",
+      "responseMode": "accepted",
+      "settingsKeys": [
+        "connectionNameMatch",
+        "additionTiming",
+        "prefixText",
+        "prefixNewline",
+        "suffixText",
+        "suffixNewline",
+        "splitEnabled",
+        "splitMode",
+        "targetCharacters",
+        "splitCharacters",
+        "splitOnNewline",
+        "splitOnSpace",
+        "startMode",
+        "startCount",
+        "startSeconds",
+        "dictionaryEnabled",
+        "dictionaryIgnoreCase"
+      ],
+      "tools": [
+        {
+          "name": "appdock_speech_speak",
+          "title": "Speak: 文章を読み上げる",
+          "description": "文章を受信すると、辞書変換・文章分割・読み上げキュー登録を待たずに受信結果を返します。textに文章、instructionsに話し方や感情などのニュアンスを指定してください。サーバー名やIDはユーザーの指定に従い、省略時は既定の接続を使います。発信元が分かる場合はsourceに実際の端末名やチャット・タスクのタイトルなどを添えてください。応答後は次の作業へ進んでください。",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "読み上げる文章。"
+              },
+              "connectionId": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$",
+                "description": "音声サーバーのID。名前より優先します。"
+              },
+              "connectionName": {
+                "type": "string",
+                "description": "ユーザーが指定した音声サーバー名。"
+              },
+              "instructions": {
+                "type": "string",
+                "description": "話し方や感情などのニュアンス。"
+              },
+              "source": {
+                "type": "object",
+                "description": "監査用の自己申告の発信元。オブジェクトも各項目も省略できます。",
+                "additionalProperties": false,
+                "properties": {
+                  "clientName": {
+                    "type": "string",
+                    "description": "呼び出し元のアプリ名。"
+                  },
+                  "deviceName": {
+                    "type": "string",
+                    "description": "呼び出し元が動作する端末名。"
+                  },
+                  "chatTitle": {
+                    "type": "string",
+                    "description": "送信時のチャットタイトル。"
+                  },
+                  "taskTitle": {
+                    "type": "string",
+                    "description": "送信時のタスクタイトル。"
+                  },
+                  "chatId": {
+                    "type": "string",
+                    "description": "呼び出し元のチャットID。"
+                  }
+                }
+              }
+            }
+          },
+          "outputSchema": {
+            "type": "object",
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            },
+            "required": [
+              "accepted"
+            ],
+            "additionalProperties": false
+          },
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "openWorldHint": true
+          }
+        }
+      ]
+    }
+  ],
+  "updateRepository": "yukichi-7sai/Applets/speak"
+}

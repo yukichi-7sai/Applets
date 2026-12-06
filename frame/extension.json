@@ -1,0 +1,354 @@
+{
+  "apiVersion": 1,
+  "id": "at365.frame",
+  "name": "Applet.Frame.at365",
+  "displayName": "Frame",
+  "icon": "image",
+  "tagline": "%applet.tagline%",
+  "version": "1.0.0",
+  "minimumHostVersion": "0.403.0",
+  "platforms": [
+    "win32"
+  ],
+  "localization": {
+    "defaultLanguage": "ja"
+  },
+  "startupDelaySeconds": 30,
+  "updateRepository": "yukichi-7sai/Applets/frame",
+  "runtime": "native",
+  "entry": "Applet.Frame.at365.exe",
+  "description": "%applet.description%",
+  "capabilities": [
+    "ui",
+    "settings",
+    "storage",
+    "source-images",
+    "pages",
+    "cache"
+  ],
+  "settings": [
+    {
+      "title": "%settings.slideshowEnabled.title%",
+      "key": "slideshowEnabled",
+      "default": true,
+      "description": "%settings.slideshowEnabled.description%",
+      "type": "boolean",
+      "automation": true,
+      "generateCommands": [
+        "on",
+        "off",
+        "toggle"
+      ]
+    },
+    {
+      "maximum": 2147483,
+      "title": "%settings.intervalSeconds.title%",
+      "key": "intervalSeconds",
+      "type": "number",
+      "description": "%settings.intervalSeconds.description%",
+      "default": 60,
+      "step": 1,
+      "minimum": 1,
+      "automation": true
+    },
+    {
+      "title": "%settings.monitors.title%",
+      "key": "monitors",
+      "default": [],
+      "description": "%settings.monitors.description%",
+      "type": "object-list",
+      "fields": [
+        {
+          "key": "Folders",
+          "title": "%settings.fields.folders%",
+          "type": "string-list",
+          "default": [],
+          "aliases": [
+            "Folder"
+          ],
+          "format": "directory"
+        },
+        {
+          "key": "IncludeSubfolders",
+          "title": "%settings.fields.includeSubfolders%",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "Mode",
+          "title": "%settings.fields.mode%",
+          "type": "select",
+          "default": "Fit",
+          "numericOptions": true,
+          "options": [
+            {
+              "value": "Fill",
+              "label": "%settings.fields.mode.fill%"
+            },
+            {
+              "value": "Fit",
+              "label": "%settings.fields.mode.fit%"
+            },
+            {
+              "value": "Stretch",
+              "label": "%settings.fields.mode.stretch%"
+            },
+            {
+              "value": "Center",
+              "label": "%settings.fields.mode.center%"
+            },
+            {
+              "value": "Tile",
+              "label": "%settings.fields.mode.tile%"
+            }
+          ]
+        },
+        {
+          "key": "TileCount",
+          "title": "%settings.fields.tileCount%",
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 64,
+          "step": 1,
+          "enabledWhen": {
+            "key": "Mode",
+            "equals": "Tile"
+          }
+        },
+        {
+          "key": "TileDirection",
+          "title": "%settings.fields.tileDirection%",
+          "type": "select",
+          "default": "Auto",
+          "options": [
+            {
+              "value": "Auto",
+              "label": "%settings.fields.tileDirection.auto%"
+            },
+            {
+              "value": "Rows",
+              "label": "%settings.fields.tileDirection.rows%"
+            },
+            {
+              "value": "Columns",
+              "label": "%settings.fields.tileDirection.columns%"
+            }
+          ],
+          "enabledWhen": {
+            "key": "Mode",
+            "equals": "Tile"
+          }
+        },
+        {
+          "key": "TileMargin",
+          "title": "%settings.fields.tileMargin%",
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 4096,
+          "enabledWhen": {
+            "key": "Mode",
+            "equals": "Tile"
+          }
+        },
+        {
+          "key": "PaddingLeft",
+          "title": "%settings.fields.paddingLeft%",
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "step": 1
+        },
+        {
+          "key": "PaddingRight",
+          "title": "%settings.fields.paddingRight%",
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "step": 1
+        },
+        {
+          "key": "PaddingTop",
+          "title": "%settings.fields.paddingTop%",
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "step": 1
+        },
+        {
+          "key": "PaddingBottom",
+          "title": "%settings.fields.paddingBottom%",
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 65535,
+          "step": 1
+        }
+      ],
+      "itemTitle": "%settings.monitors.itemTitle%",
+      "list": {
+        "columns": [
+          "Folders",
+          "Mode",
+          "TileCount"
+        ],
+        "titleKey": "Folders",
+        "showIndex": true,
+        "confirmDelete": true
+      }
+    },
+    {
+      "maximum": 1000,
+      "title": "%settings.historyLimit.title%",
+      "key": "historyLimit",
+      "automation": true,
+      "type": "number",
+      "description": "%settings.historyLimit.description%",
+      "default": 30,
+      "step": 1,
+      "minimum": 0
+    },
+    {
+      "default": 480,
+      "maximum": 2048,
+      "minimum": 1,
+      "step": 1,
+      "type": "number",
+      "key": "thumbnailWidth",
+      "automation": true,
+      "title": "%settings.thumbnailWidth.title%"
+    },
+    {
+      "default": 360,
+      "maximum": 2048,
+      "minimum": 1,
+      "step": 1,
+      "type": "number",
+      "key": "thumbnailHeight",
+      "automation": true,
+      "title": "%settings.thumbnailHeight.title%"
+    },
+    {
+      "default": 30,
+      "maximum": 1024,
+      "minimum": 1,
+      "step": 1,
+      "type": "number",
+      "key": "maxFileNameLength",
+      "automation": true,
+      "title": "%settings.maxFileNameLength.title%"
+    },
+    {
+      "key": "historyPageSize",
+      "automation": true,
+      "title": "%settings.historyPageSize.title%",
+      "type": "number",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 1000,
+      "step": 1,
+      "description": "%settings.historyPageSize.description%"
+    }
+  ],
+  "commands": [
+    {
+      "id": "at365.frame.next",
+      "automation": true,
+      "title": "%commands.next%",
+      "description": "%commands.next.description%",
+      "category": "%commands.category.wallpaper%"
+    },
+    {
+      "id": "at365.frame.history",
+      "title": "%commands.history%",
+      "description": "%commands.history.description%",
+      "category": "%commands.category.wallpaper%",
+      "activateOnExecute": true
+    },
+    {
+      "id": "at365.frame.data",
+      "title": "%commands.data%",
+      "description": "%commands.data.description%",
+      "category": "%commands.category.wallpaper%"
+    },
+    {
+      "id": "at365.frame.home",
+      "title": "%commands.home%",
+      "description": "%commands.home.description%",
+      "category": "%commands.category.settings%"
+    },
+    {
+      "id": "at365.frame.background-settings",
+      "title": "%commands.backgroundSettings%",
+      "description": "%commands.backgroundSettings.description%",
+      "category": "%commands.category.settings%"
+    }
+  ],
+  "pages": [
+    {
+      "id": "history",
+      "title": "%history.title%",
+      "icon": "image",
+      "source": "local",
+      "ui": "web/history.html",
+      "openCommand": "at365.frame.history",
+      "defaultDisplay": "page"
+    }
+  ],
+  "settingActions": [
+    {
+      "title": "%commands.backgroundSettings%",
+      "command": "at365.frame.background-settings",
+      "appearance": "filled",
+      "description": "%settings.actions.background.description%",
+      "successMessage": "%settings.actions.background.success%"
+    }
+  ],
+  "settingSections": [
+    {
+      "id": "playback",
+      "title": "%settings.sections.playback.title%",
+      "description": "%settings.sections.playback.description%",
+      "settings": [
+        "slideshowEnabled",
+        "intervalSeconds"
+      ]
+    },
+    {
+      "id": "monitors",
+      "title": "%settings.sections.monitors.title%",
+      "description": "%settings.sections.monitors.description%",
+      "settings": [
+        "monitors"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "%history.title%",
+      "description": "%settings.sections.history.description%",
+      "pages": [
+        "history"
+      ],
+      "settings": [
+        "historyLimit",
+        "historyPageSize",
+        "thumbnailWidth",
+        "thumbnailHeight",
+        "maxFileNameLength"
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "%settings.sections.windows.title%",
+      "description": "%settings.sections.windows.description%",
+      "settings": [],
+      "actions": [
+        "at365.frame.background-settings"
+      ]
+    }
+  ]
+}

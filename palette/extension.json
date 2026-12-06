@@ -1,0 +1,343 @@
+{
+  "apiVersion": 1,
+  "id": "at365.palette",
+  "name": "Applet.Palette.at365",
+  "displayName": "Palette",
+  "version": "1.0.0",
+  "minimumHostVersion": "0.403.0",
+  "platforms": [
+    "win32"
+  ],
+  "updateRepository": "yukichi-7sai/Applets/palette",
+  "runtime": "node",
+  "entry": "index.cjs",
+  "icon": "palette",
+  "description": "%applet.description%",
+  "tagline": "%applet.tagline%",
+  "localization": {
+    "defaultLanguage": "ja"
+  },
+  "capabilities": [
+    "settings",
+    "storage",
+    "providers",
+    "input-palette"
+  ],
+  "commands": [
+    {
+      "id": "at365.palette.snippets.open",
+      "title": "%command.snippets%",
+      "description": "%command.snippets.description%",
+      "category": "%command.category%"
+    },
+    {
+      "id": "at365.palette.history.open",
+      "title": "%command.history%",
+      "description": "%command.history.description%",
+      "category": "%command.category%"
+    },
+    {
+      "id": "at365.palette.clipboard.settings",
+      "title": "%command.clipboardSettings%",
+      "category": "%command.category%"
+    }
+  ],
+  "settings": [
+    {
+      "key": "showGuide",
+      "title": "%setting.guide%",
+      "description": "%setting.guide.description%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "snippetsEnabled",
+      "title": "%setting.enabled%",
+      "description": "%setting.snippetsEnabled.description%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "historyEnabled",
+      "title": "%setting.enabled%",
+      "description": "%setting.historyEnabled.description%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "includeHistory",
+      "title": "%setting.includeHistory%",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "snippetWidth",
+      "title": "%setting.width%",
+      "type": "number",
+      "integer": true,
+      "minimum": 260,
+      "default": 370,
+      "description": "%setting.width.description%"
+    },
+    {
+      "key": "snippetRows",
+      "title": "%setting.rows%",
+      "type": "number",
+      "integer": true,
+      "minimum": 1,
+      "default": 8,
+      "description": "%setting.rows.description%"
+    },
+    {
+      "key": "historyWidth",
+      "title": "%setting.width%",
+      "type": "number",
+      "integer": true,
+      "minimum": 260,
+      "default": 370,
+      "description": "%setting.width.description%"
+    },
+    {
+      "key": "historyRows",
+      "title": "%setting.rows%",
+      "type": "number",
+      "integer": true,
+      "minimum": 1,
+      "default": 8,
+      "description": "%setting.rows.description%"
+    }
+  ],
+  "settingActions": [
+    {
+      "title": "%command.clipboardSettings%",
+      "command": "at365.palette.clipboard.settings"
+    }
+  ],
+  "settingSections": [
+    {
+      "id": "common",
+      "title": "%section.common%",
+      "settings": [
+        "showGuide"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "%section.history%",
+      "description": "%section.history.description%",
+      "settings": [
+        "historyEnabled",
+        "historyWidth",
+        "historyRows"
+      ],
+      "actions": [
+        "at365.palette.clipboard.settings"
+      ]
+    },
+    {
+      "id": "snippets",
+      "title": "%section.snippets%",
+      "description": "%section.snippets.description%",
+      "settings": [
+        "snippetsEnabled",
+        "includeHistory",
+        "snippetWidth",
+        "snippetRows"
+      ]
+    }
+  ],
+  "settingsProviders": [
+    {
+      "id": "snippets",
+      "key": "snippetStorage",
+      "title": "%snippets.title%",
+      "scope": "device",
+      "tabs": [
+        {
+          "id": "snippets",
+          "title": "%tab.snippets%"
+        }
+      ],
+      "actions": [
+        {
+          "id": "add",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "edit",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "refresh",
+          "localOnly": true,
+          "permission": "read",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "save",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "delete",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "toggle",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        },
+        {
+          "id": "order",
+          "localOnly": true,
+          "permission": "write",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object"
+              },
+              "expectedRevision": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "outputSchema": {
+            "type": "object"
+          }
+        }
+      ]
+    }
+  ],
+  "settingsTabs": [
+    {
+      "id": "behavior",
+      "title": "%tab.behavior%",
+      "sections": [
+        "common",
+        "history",
+        "snippets"
+      ]
+    },
+    {
+      "id": "snippets",
+      "title": "%tab.snippets%",
+      "sections": [],
+      "provider": "snippets/snippets"
+    }
+  ]
+}

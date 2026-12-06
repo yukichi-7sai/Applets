@@ -1,0 +1,9 @@
+{
+  "directory": "Applet.Palette.at365",
+  "copy": [
+    "index.cjs",
+    "palette.cjs",
+    "resources",
+    "ui"
+  ]
+}

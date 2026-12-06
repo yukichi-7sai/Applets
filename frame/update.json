@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "kind": "applet",
   "id": "at365.frame",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimumHostVersion": "0.403.0",
   "release": {
-    "tag": "frame-v1.0.0",
-    "publishedAt": "2026-12-06T19:50:17Z"
+    "tag": "frame-v1.0.1",
+    "publishedAt": "2026-12-06T20:37:22Z"
   },
   "payload": {
     "file": "update.zip",
-    "sha256": "09c58c6eec767fe5f568eda87777a25d360329a19655532257ce3198a5d9024c",
-    "size": 242485,
+    "sha256": "5ca96edccf64cbd4ddf1d353c26f2aa0f5c293c682399a615fe9a41c403f3025",
+    "size": 242690,
     "format": "zip",
-    "url": "https://github.com/yukichi-7sai/Applets/releases/download/frame-v1.0.0/update.zip"
+    "url": "https://github.com/yukichi-7sai/Applets/releases/download/frame-v1.0.1/update.zip"
   }
 }

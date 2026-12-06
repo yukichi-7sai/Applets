@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "kind": "applet",
   "id": "at365.speak",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimumHostVersion": "0.412.0",
   "release": {
-    "tag": "speak-v1.0.0",
-    "publishedAt": "2026-12-06T19:50:10Z"
+    "tag": "speak-v1.0.1",
+    "publishedAt": "2026-12-06T20:37:11Z"
   },
   "payload": {
     "file": "update.zip",
-    "sha256": "ed9b38c267bec43bf31d5dd5615bdb07fabaf51f1125878bd21aad7a2c6edaa9",
-    "size": 25065,
+    "sha256": "16aac4f84f8817e2a71b048b13f20adde7af29e4533262f9380526aedd06d17e",
+    "size": 25116,
     "format": "zip",
-    "url": "https://github.com/yukichi-7sai/Applets/releases/download/speak-v1.0.0/update.zip"
+    "url": "https://github.com/yukichi-7sai/Applets/releases/download/speak-v1.0.1/update.zip"
   }
 }

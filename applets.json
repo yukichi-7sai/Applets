@@ -7,9 +7,9 @@
       "displayName": "Frame",
       "tagline": "お気に入りの景色を、デスクトップに。",
       "description": "モニターごとの複数フォルダーから壁紙を再生。タイル・フォルダー監視・AppDock内の履歴に対応します。",
-      "version": "1.0.0",
-      "tag": "frame-v1.0.0",
-      "publishedAt": "2026-12-06T19:50:17Z",
+      "version": "1.0.1",
+      "tag": "frame-v1.0.1",
+      "publishedAt": "2026-12-06T20:37:22Z",
       "platforms": [
         "win32"
       ],
@@ -21,9 +21,9 @@
       "displayName": "Palette",
       "tagline": "いつもの言葉を、すぐに入力",
       "description": "定型文とWindowsのクリップボード履歴から、元の入力先へ貼り付けます。",
-      "version": "1.0.0",
-      "tag": "palette-v1.0.0",
-      "publishedAt": "2026-12-06T19:50:12Z",
+      "version": "1.1.0",
+      "tag": "palette-v1.1.0",
+      "publishedAt": "2026-12-06T20:37:15Z",
       "platforms": [
         "win32"
       ],
@@ -35,9 +35,9 @@
       "displayName": "Speak",
       "tagline": "AIの言葉に、声を。",
       "description": "[setting:tts]を使って、AIの言葉を読み上げるMCPツールです。文章の自動分割やユーザー辞書で、読み上げを好みに合わせられます。",
-      "version": "1.0.0",
-      "tag": "speak-v1.0.0",
-      "publishedAt": "2026-12-06T19:50:10Z",
+      "version": "1.0.1",
+      "tag": "speak-v1.0.1",
+      "publishedAt": "2026-12-06T20:37:11Z",
       "minimumHostVersion": "0.412.0"
     },
     {
@@ -46,9 +46,9 @@
       "displayName": "Watch",
       "tagline": "いつもの画面に、見やすい時計を。",
       "description": "半透明の時計と日付をデスクトップに表示します。表示・文字サイズ・文字色・モニター・位置をそれぞれ設定できます。",
-      "version": "1.0.0",
-      "tag": "watch-v1.0.0",
-      "publishedAt": "2026-12-06T19:50:15Z",
+      "version": "1.0.1",
+      "tag": "watch-v1.0.1",
+      "publishedAt": "2026-12-06T20:37:18Z",
       "platforms": [
         "win32"
       ],

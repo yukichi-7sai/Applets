@@ -75,9 +75,9 @@
   "history.openImage": "Open",
   "history.deleteImage": "Delete",
   "history.monitor": "Monitor {{number}}",
-  "history.count": "{{count}} items",
+  "history.count": "Items: {{count}}",
   "history.disabled.title": "History is turned off",
-  "history.disabled.message": "Increase the history limit in Applet settings to see previously used wallpapers.",
+  "history.disabled.message": "Set the history limit above zero in Frame settings to start recording wallpapers.",
   "history.empty.title": "No wallpaper history yet",
   "history.empty.message": "Wallpapers used on this monitor will appear here.",
   "history.image.preparing": "Preparing image",
@@ -142,7 +142,7 @@
   "native.invalidTileMargin": "Set Monitors[{{index}}].TileMargin to a value between 0 and 4096.",
   "native.invalidPadding": "The padding for Monitors[{{index}}] leaves no area to draw the wallpaper.",
   "native.noDesktopTarget": "Could not find a display target behind the desktop icons.",
-  "native.desktopSubscription": "Could not subscribe to desktop destruction notifications.",
+  "native.desktopSubscription": "Could not monitor the desktop window for closure.",
   "native.desktopChanged": "The desktop display target changed.",
   "native.desktopCoordinates": "Could not convert desktop coordinates.",
   "native.prepareWindow": "Could not prepare the background window.",
@@ -158,6 +158,6 @@
   "native.listSubfolders": "Listing subfolders: {{path}}",
   "native.queueUnconfigured": "QueueManager.SetConfig() has not been called.",
   "native.refreshWatcher": "Refreshing folder monitoring",
-  "native.stopWatcher": "Stopping settings monitoring",
+  "native.stopWatcher": "Stopping the desktop connection check",
   "native.stopTimer": "Stopping the refresh timer"
 }

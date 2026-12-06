@@ -26,7 +26,7 @@
   "settings.verticalMargin.title": "Vertical margin",
   "settings.verticalMargin.description": "Distance from the selected top or bottom edge in DIPs. The display stays within the screen.",
   "settings.fontSize.title": "Clock text size",
-  "settings.fontSize.description": "Text size in DIPs. When space is limited, the clock and seconds shrink proportionally.",
+  "settings.fontSize.description": "Size of the hours and minutes in DIPs. If the time is too wide to fit, the hours, minutes, and seconds scale down together.",
   "settings.fontFamily.title": "Font",
   "settings.fontFamily.description": "Enter an installed Windows font name or use “Choose font”. A blank or unavailable font uses Segoe UI. An unavailable font name stays saved.",
   "settings.opacity.title": "Opacity",

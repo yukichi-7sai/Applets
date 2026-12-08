@@ -8,6 +8,7 @@
   "commands.choose-clock-color.description": "Windowsの色選択から、時計の時・分・秒に使用する文字色を選びます。",
   "commands.choose-date-color.title": "日付の色を選ぶ",
   "commands.choose-date-color.description": "Windowsの色選択から、日付に使用する文字色を選びます。",
+  "commands.category.settings": "設定",
   "settings.visible.title": "時計を表示",
   "settings.visible.description": "日付とは個別に表示できます。[command:at365.watch.settings.visible.toggle] からも切り替えられます。",
   "settings.monitor.title": "表示するモニター",

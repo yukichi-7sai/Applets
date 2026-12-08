@@ -8,6 +8,7 @@
   "commands.choose-clock-color.description": "Use the Windows color picker to choose the text color for hours, minutes, and seconds.",
   "commands.choose-date-color.title": "Choose date color",
   "commands.choose-date-color.description": "Use the Windows color picker to choose the date text color.",
+  "commands.category.settings": "Settings",
   "settings.visible.title": "Show clock",
   "settings.visible.description": "Show the clock independently of the date. You can also toggle it with [command:at365.watch.settings.visible.toggle].",
   "settings.monitor.title": "Display monitor",

@@ -8,7 +8,7 @@
   "localization": {
     "defaultLanguage": "ja"
   },
-  "version": "1.0.1",
+  "version": "1.0.3",
   "minimumHostVersion": "0.403.0",
   "platforms": [
     "win32"
@@ -24,17 +24,20 @@
     {
       "id": "at365.watch.choose-font",
       "title": "%commands.choose-font.title%",
-      "description": "%commands.choose-font.description%"
+      "description": "%commands.choose-font.description%",
+      "category": "%commands.category.settings%"
     },
     {
       "id": "at365.watch.choose-clock-color",
       "title": "%commands.choose-clock-color.title%",
-      "description": "%commands.choose-clock-color.description%"
+      "description": "%commands.choose-clock-color.description%",
+      "category": "%commands.category.settings%"
     },
     {
       "id": "at365.watch.choose-date-color",
       "title": "%commands.choose-date-color.title%",
-      "description": "%commands.choose-date-color.description%"
+      "description": "%commands.choose-date-color.description%",
+      "category": "%commands.category.settings%"
     }
   ],
   "defaultKeybindings": [

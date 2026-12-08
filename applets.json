@@ -46,9 +46,9 @@
       "displayName": "Watch",
       "tagline": "いつもの画面に、見やすい時計を。",
       "description": "半透明の時計と日付をデスクトップに表示します。表示・文字サイズ・文字色・モニター・位置をそれぞれ設定できます。",
-      "version": "1.0.1",
-      "tag": "watch-v1.0.1",
-      "publishedAt": "2026-12-06T20:37:18Z",
+      "version": "1.0.3",
+      "tag": "watch-v1.0.3",
+      "publishedAt": "2026-12-08T06:00:19Z",
       "platforms": [
         "win32"
       ],

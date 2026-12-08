@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "kind": "applet",
   "id": "at365.watch",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "minimumHostVersion": "0.403.0",
   "release": {
-    "tag": "watch-v1.0.1",
-    "publishedAt": "2026-12-06T20:37:18Z"
+    "tag": "watch-v1.0.3",
+    "publishedAt": "2026-12-08T06:00:19Z"
   },
   "payload": {
     "file": "update.zip",
-    "sha256": "8b57747c0fe552615576a048d061b7a561c1d0bb7d4a754361991c6a930a7b52",
-    "size": 183279,
+    "sha256": "6b1742e3f00d0583c046c122165186d3e757df94c17cb8520a971a2f764b4a5b",
+    "size": 183341,
     "format": "zip",
-    "url": "https://github.com/yukichi-7sai/Applets/releases/download/watch-v1.0.1/update.zip"
+    "url": "https://github.com/yukichi-7sai/Applets/releases/download/watch-v1.0.3/update.zip"
   }
 }
